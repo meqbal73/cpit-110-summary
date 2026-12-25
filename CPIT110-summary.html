@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ملخص CPIT 110 - الشباتر 1 إلى 4</title>
+<style>
+:root{--bg:#fbfbf9;--fg:#1d2430;--mut:#5a6473;--line:#d9dde3;--acc:#0b5c8a;--code:#f0f2f5;--warn:#fdf1dc;--wl:#c77d0a;--tip:#e6f2ec;--tl:#2c7a55}
+@media (prefers-color-scheme:dark){:root{--bg:#14181e;--fg:#e4e8ee;--mut:#9ba6b5;--line:#333b47;--acc:#74bfe8;--code:#1f252e;--warn:#33291a;--wl:#dba04a;--tip:#19302a;--tl:#5cb98c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.9 "SF Arabic","Geeza Pro","Segoe UI",Tahoma,sans-serif}
+main{max-width:820px;margin:auto;padding:32px 20px 80px}
+h1{font-size:30px;line-height:1.4;margin:0 0 8px}
+h2{font-size:26px;line-height:1.4;margin:64px 0 12px;padding-top:20px;border-top:3px solid var(--acc);color:var(--acc)}
+h3{font-size:20px;margin:36px 0 6px}
+p{margin:8px 0}ul,ol{margin:8px 0;padding-inline-start:26px}li{margin:4px 0}
+code,pre{font-family:Menlo,Consolas,monospace;direction:ltr;unicode-bidi:isolate}
+code{background:var(--code);padding:1px 6px;border-radius:4px;font-size:.84em}td code{white-space:nowrap}
+pre{background:var(--code);padding:14px 16px;border-radius:8px;overflow-x:auto;text-align:left;font-size:14px;line-height:1.65;margin:12px 0}
+pre.out{background:none;border:1px solid var(--line)}
+bdi{direction:ltr}
+.t{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.7}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:start;vertical-align:top}
+th{color:var(--mut);font-weight:600}
+.w,.k{padding:10px 16px;border-radius:8px;margin:14px 0}
+.w{background:var(--warn)}.w b:first-child{color:var(--wl)}
+.k{background:var(--tip)}.k b:first-child{color:var(--tl)}
+nav{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:22px 0}
+a{color:var(--acc)}
+details{border-bottom:1px solid var(--line);padding:9px 0}
+summary{cursor:pointer}details>div{color:var(--mut);padding:4px 18px}
+.m{color:var(--mut)}
+svg{display:block;margin:14px auto;max-width:100%;height:auto}
+@media print{body{font-size:12pt}pre,table,.w,.k,svg{break-inside:avoid}h3{break-after:avoid}}
+</style>
+</head>
+<body><main>
+
+<h1>ملخص CPIT 110: الشباتر 1 إلى 4</h1>
+<p class="m">حل المشكلات والبرمجة بلغة Python. المصطلحات باقية بالإنجليزي لأن الاختبار يجي فيها.</p>
+
+<nav>
+<a href="#c1">شابتر 1: مقدمة في حل المشكلات والبرمجة</a><br>
+<a href="#c2">شابتر 2: أساسيات البرمجة (متغيرات، إدخال، عمليات)</a><br>
+<a href="#c3">شابتر 3: الدوال الرياضية والنصوص والتنسيق</a><br>
+<a href="#c4">شابتر 4: الشروط واتخاذ القرار (if)</a><br>
+<a href="#fix">أخطاء موجودة في السلايدات انتبه لها</a><br>
+<a href="#quiz">اختبر نفسك</a>
+</nav>
+
+<p><b>الفكرة اللي تربط الشباتر:</b> شابتر 1 يعلمك تفكر بالحل قبل الكود. شابتر 2 يعطيك أدوات تاخذ بيانات وتحسب وتطبع. شابتر 3 يزيدك دوال جاهزة وتنسيق للمخرجات. شابتر 4 يخلي البرنامج يختار وش يسوي حسب شرط.</p>
+
+<!-- ================= CH1 ================= -->
+<h2 id="c1">شابتر 1: مقدمة في حل المشكلات والبرمجة</h2>
+
+<h3>علوم الحاسب والخوارزمية (Algorithm)</h3>
+<p>علوم الحاسب باختصار هي <b>problem solving</b>: عندك مشكلة، وتبي خطوات تحلها. هذي الخطوات اسمها <b>algorithm</b>، مثل وصفة الطبخ.</p>
+<p>الخوارزمية الصحيحة لازم تكون:</p>
+<ul>
+<li><b>Obvious (واضحة):</b> كل خطوة مفهومة وما تحتمل معنيين.</li>
+<li><b>Logical (منطقية):</b> تعطي الناتج الصحيح.</li>
+<li><b>Sequential (متسلسلة):</b> ما تستخدم شي قبل ما تعرّفه.</li>
+<li>تعطي الحل الصحيح في كل الحالات، وتنتهي في الأخير.</li>
+</ul>
+<p>مثال: مساحة المستطيل. الحل الصحيح:</p>
+<pre>1. Ask the user to enter Width
+2. Ask the user to enter Height
+3. Set Area to (Width × Height)
+4. Display Area for the user</pre>
+<p>والحلول الغلط، وكل واحد له سبب مختلف:</p>
+<div class="t"><table>
+<tr><th>الغلط</th><th>ليش غلط</th></tr>
+<tr><td>كتب "Calculate Area" بدون المعادلة</td><td>مو واضحة: كيف نحسبها؟</td></tr>
+<tr><td>حسب Area قبل ما ياخذ Width و Height</td><td>الترتيب غلط: القيم ما انوجدت للحين</td></tr>
+<tr><td>حسب Area وما طلب القيم أبدًا</td><td>غير منطقية: يستخدم أشياء مجهولة</td></tr>
+<tr><td>كتب <code>Width × Height × 2</code></td><td>خطأ منطقي: 4 و 5 تعطي 40 بدل 20</td></tr>
+</table></div>
+
+<h3>كيف نكتب برنامج؟ مرحلتين</h3>
+<p>الكمبيوتر مو ذكي وما يحلل المشكلة بنفسه. المبرمج يحلل، والكمبيوتر ينفذ.</p>
+<div class="t"><table>
+<tr><th>المرحلة</th><th>خطواتها</th></tr>
+<tr><td><b>1. Problem-Solving Phase</b></td><td>Analysis and Specification (افهم المشكلة) ← General Solution (اكتب الخوارزمية) ← Verify (تتبعها يدويًا وتأكد)</td></tr>
+<tr><td><b>2. Implementation Phase</b></td><td>Concrete Solution (حوّلها لكود) ← Test (شغّل وتأكد من النتائج)</td></tr>
+</table></div>
+<p>بعدها يدخل البرنامج مرحلة <b>Maintenance</b>: تعديله إذا تغيرت المتطلبات أو طلع خطأ أثناء الاستخدام.</p>
+
+<h3>الخطوات السبع لتطوير البرنامج</h3>
+<ol>
+<li><b>Define the problem:</b> قسّمها إلى Inputs و Processing و Outputs.</li>
+<li><b>Outline the solution:</b> قسّم المشكلة لخطوات أصغر.</li>
+<li><b>Develop the outline into an algorithm:</b> وسّع الخطوط العريضة لخوارزمية.</li>
+<li><b>Test the algorithm:</b> خطوة مهمة وكثير ينسونها، تكشف الأخطاء المنطقية بدري.</li>
+<li><b>Code the algorithm:</b> اكتبها بلغة برمجة.</li>
+<li><b>Run the program:</b> وشيّك على syntax و runtime و logic errors.</li>
+<li><b>Document and maintain:</b> وثّق وحافظ عليه.</li>
+</ol>
+<div class="k"><b>فرّق بين:</b> الـ <b>requirements</b> وش لازم يقدر البرنامج يسوي (مثل: يجمع ويطرح عددين). والـ <b>specifications</b> كيف يتصرف بالتفصيل (يطبع ترحيب، يطلب الرقم الأول، ثم الثاني، ثم الإشارة، ثم يعرض الناتج).</div>
+
+<h3>Algorithm و Pseudocode و Flowchart</h3>
+<ul>
+<li><b>Algorithm:</b> الخطوات نفسها.</li>
+<li><b>Pseudocode:</b> إنجليزي يشبه الكود لكنه <b>مو كود حقيقي</b>. مفيد إذا ما قررت لغة البرمجة.</li>
+<li><b>Flowchart:</b> رسم يوضح تسلسل الخطوات. يفيد أكثر في البرامج الكبيرة، وتتعود عليه من الصغيرة.</li>
+</ul>
+<p>مثال: درجة الطالب النهائية هي متوسط أربع درجات، وينجح إذا كان 60 أو أكثر.</p>
+<pre>input Mark1, Mark2, Mark3, Mark4
+Avg = (Mark1 + Mark2 + Mark3 + Mark4) / 4
+if Avg &gt;= 60:
+    print "Pass"
+else:
+    print "Fail"
+End if</pre>
+<p>التحقق: الدرجات 80، 90، 95، 85 متوسطها 87.5 فالناتج Pass. والدرجات 42، 55، 60، 37 متوسطها 48.5 فالناتج Fail. لاحظ أننا جربنا <b>الحالتين</b>، وهذا أساس الاختبار الصحيح.</p>
+
+<h3>رموز الـ Flowchart (احفظها)</h3>
+<div class="t"><table>
+<tr><th>الشكل</th><th>الاسم</th><th>الاستخدام</th></tr>
+<tr><td><svg width="70" height="34" style="margin:0"><rect x="2" y="4" width="66" height="26" rx="13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></td><td>Oval</td><td>بداية أو نهاية البرنامج</td></tr>
+<tr><td><svg width="70" height="34" style="margin:0"><path d="M14 4H68L56 30H2Z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></td><td>Parallelogram</td><td>إدخال أو إخراج (input / output)</td></tr>
+<tr><td><svg width="70" height="34" style="margin:0"><rect x="2" y="4" width="66" height="26" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></td><td>Rectangle</td><td>عملية (process) مثل الجمع والقسمة</td></tr>
+<tr><td><svg width="70" height="38" style="margin:0"><path d="M35 2L68 19L35 36L2 19Z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></td><td>Diamond</td><td>قرار أو شرط، يطلع منه طريقين</td></tr>
+<tr><td><svg width="70" height="34" style="margin:0"><path d="M2 17H64M56 11L65 17L56 23" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></td><td>Flow line</td><td>اتجاه سير البرنامج</td></tr>
+</table></div>
+
+<h3>هياكل القرار (Decision Structures)</h3>
+<p>مثال: طباعة الأكبر من قيمتين. إذا الشرط صحيح نروح يسار، وإذا خطأ نروح يمين، وبعدها يلتقون.</p>
+<svg viewBox="0 0 480 390" width="480" direction="ltr" font-family="Menlo,monospace" font-size="12" fill="none" stroke="currentColor" stroke-width="1.4" role="img" aria-label="مخطط إيجاد أكبر قيمة">
+<rect x="195" y="4" width="90" height="28" rx="14"/><path d="M240 32V50"/>
+<path d="M155 50H345L325 80H135Z"/><path d="M240 80V100"/>
+<path d="M240 100L350 140L240 180L130 140Z"/>
+<path d="M130 140H90V205M350 140H390V205"/>
+<rect x="25" y="205" width="130" height="32"/><rect x="325" y="205" width="130" height="32"/>
+<path d="M90 237V265H390V237M240 265V285"/>
+<path d="M125 285H375L355 317H105Z"/><path d="M240 317V345"/>
+<rect x="195" y="345" width="90" height="28" rx="14"/>
+<g fill="currentColor" stroke="none" text-anchor="middle"><text x="240" y="22">Start</text><text x="240" y="69">input VALUE1, VALUE2</text><text x="240" y="144">VALUE1 &gt; VALUE2 ?</text><text x="110" y="132">Yes</text><text x="372" y="132">No</text><text x="90" y="225">MAX = VALUE1</text><text x="390" y="225">MAX = VALUE2</text><text x="240" y="305">print "The largest...", MAX</text><text x="240" y="363">End</text>
+<path d="M236 44H244L240 51ZM236 94H244L240 101ZM86 198H94L90 205ZM386 198H394L390 205ZM236 279H244L240 286ZM236 339H244L240 346Z"/></g>
+</svg>
+
+<h3>الكمبيوتر والبرامج</h3>
+<ul>
+<li><b>Computer:</b> جهاز إلكتروني يخزن ويعالج البيانات.</li>
+<li><b>Hardware:</b> الأجزاء الملموسة. <b>Software:</b> التعليمات غير المرئية اللي تتحكم فيها.</li>
+<li>المكونات: CPU، memory، storage (أقراص)، input (ماوس وكيبورد)، output (شاشة وطابعة)، communication (مودم وكرت شبكة).</li>
+</ul>
+
+<h3>لغات البرمجة</h3>
+<p>ثلاث مستويات: <b>Machine Language</b> ثم <b>Assembly Language</b> ثم <b>High-Level Language</b>. اللغة العالية قريبة من الإنجليزي وسهلة، لكن الكمبيوتر ما يفهمها، فلازم تترجم إلى machine code.</p>
+<div class="t"><table>
+<tr><th>Interpreter</th><th>Compiler</th></tr>
+<tr><td>يقرأ <b>جملة وحدة</b>، يترجمها، وينفذها فورًا، ثم اللي بعدها</td><td>يترجم <b>الكود كامل</b> إلى ملف machine code، وبعدها ينفذ الملف</td></tr>
+<tr><td>كأنه مترجم فوري في مؤتمر</td><td>كأنه مترجم كتاب كامل قبل ما تقراه</td></tr>
+</table></div>
+<p><b>Statement:</b> تعليمة بلغة عالية. <b>Source code / source program:</b> البرنامج المكتوب بلغة عالية.</p>
+<p>لغات مذكورة في السلايد: C من Bell Laboratories، و C++ مبنية على C، و C# من Microsoft، و Java من Sun (الآن Oracle)، و COBOL لتطبيقات الأعمال، و FORTRAN للعلمية والرياضية، و BASIC للمبتدئين، و Pascal للتعليم، و Ada لوزارة الدفاع، و Visual Basic لتطبيقات Windows.</p>
+
+<h3>وش هي Python؟ ثلاث صفات</h3>
+<ul>
+<li><b>General purpose:</b> تصلح لأي نوع من البرامج.</li>
+<li><b>Interpreted:</b> تترجم وتنفذ جملة جملة.</li>
+<li><b>Object-oriented:</b> البيانات فيها objects تنشأ من classes. الـ class نوع يحدد خصائص (properties) ودوال (methods). فايدتها برمجيات يعاد استخدامها.</li>
+</ul>
+
+<h3>Interactive Mode و Script Mode</h3>
+<div class="t"><table>
+<tr><th>Interactive</th><th>Script</th></tr>
+<tr><td>تكتب عند <code>&gt;&gt;&gt;</code> في Python Shell</td><td>تكتب في ملف امتداده <code>.py</code></td></tr>
+<tr><td>النتيجة تطلع فورًا بعد Enter</td><td>لازم تحفظ الملف وتشغله</td></tr>
+<tr><td>ما فيه طريقة مباشرة لتعديل الكود</td><td>تعدل الكود بسهولة</td></tr>
+</table></div>
+<p><b>IDE</b> برنامج يجمع أدوات التطوير، مثل PyCharm ونسخته المجانية Community.</p>
+
+<h3>مكونات برنامج Python</h3>
+<pre># Display two messages
+print("Welcome to Python")
+print("Python is fun")</pre>
+<ul>
+<li><b>Statement:</b> فعل ينفذ، مثل <code>print(...)</code>.</li>
+<li><b>Comment:</b> شرح للبشر يتجاهله المفسر. سطر واحد بـ <code>#</code> (line comment)، وعدة أسطر بين <code>'''</code> و <code>'''</code> (paragraph comment).</li>
+<li><b>Indentation:</b> المسافة أول السطر <b>لها معنى</b> في Python. مسافة زايدة بدون سبب تعطي خطأ.</li>
+<li>لا تحط نقطة أو أي علامة ترقيم آخر الجملة.</li>
+<li>Python <b>case sensitive</b>: <code>print</code> صح و <code>Print</code> غلط.</li>
+</ul>
+<p>حساب تعبير: لاحظ الأقواس حول البسط والمقام.</p>
+<pre>print((10.5 + 2 * 3) / (45 - 3.5))   # 0.39759036144578314</pre>
+<div class="k"><b>انتبه:</b> اللي بين علامات التنصيص ينطبع زي ما هو، واللي بدونها ينحسب. <code>print("3.5 * 4")</code> تطبع النص، و <code>print(3.5 * 4)</code> تطبع <code>14.0</code>.</div>
+
+<h3>الأسلوب والتوثيق (Style and Documentation)</h3>
+<ul>
+<li>تعليق مختصر أول البرنامج يشرح وش يسوي، وتعليق قبل كل خطوة رئيسية.</li>
+<li>التعليقات تكون قصيرة وما تزحم الكود.</li>
+<li>المسافة البادئة <b>أربع مسافات</b>، وحط مسافات حول العمليات: <code>60 * 5 + 30</code>.</li>
+<li>سطر فاضي بين أجزاء الكود.</li>
+<li>في الواجبات والاختبارات: الاسم والشعبة والمدرس والتاريخ ووصف قصير.</li>
+</ul>
+
+<h3>أنواع الأخطاء (سؤال اختبار أكيد تقريبًا)</h3>
+<div class="t"><table>
+<tr><th>النوع</th><th>المعنى</th><th>مثال</th></tr>
+<tr><td><b>Syntax Error</b></td><td>غلط في كتابة الكود نفسه</td><td>نسيان قوس أو علامة تنصيص، indentation غلط</td></tr>
+<tr><td><b>Runtime Error</b></td><td>البرنامج يشتغل ثم يتوقف فجأة</td><td>المستخدم دخّل نص بدل رقم، أو ملف غير موجود</td></tr>
+<tr><td><b>Logic Error</b></td><td>يشتغل للنهاية لكن الناتج غلط</td><td>حسبت المساحة بدل المحيط</td></tr>
+</table></div>
+<p>أصعبها <b>logic error</b> لأن Python ما ينبهك. مثال من السلايد، تحويل 35 فهرنهايت إلى مئوي:</p>
+<pre>print(5 / 9 * 35 - 32)     # -12.55  غلط: الضرب صار قبل الطرح
+print(5 / 9 * (35 - 32))   # 1.67    صح</pre>
+
+<h3>Debugging: إيجاد الأخطاء وإصلاحها</h3>
+<ol><li>أعد إنتاج المشكلة (Reproduce).</li><li>اقرأ رسالة الخطأ: الـ <b>traceback</b> يعطيك نوع الخطأ ورقم السطر.</li><li>حدد السبب، واستخدم <code>print()</code> لعرض قيم المتغيرات.</li><li>أصلح وشغّل مرة ثانية.</li></ol>
+<pre>price = 20
+quantity = 3
+total = price * quantity
+print("Total: $" + total)        # TypeError: نص + رقم
+print("Total: $" + str(total))   # Total: $60</pre>
+
+<!-- ================= CH2 ================= -->
+<h2 id="c2">شابتر 2: أساسيات البرمجة</h2>
+
+<h3>أول برنامج: مساحة الدائرة</h3>
+<pre># Assign a value to radius
+radius = 20
+
+# Compute area
+area = radius * radius * 3.14159
+
+# Display results
+print("The area for the circle of radius", radius, "is", area)</pre>
+<pre class="out">The area for the circle of radius 20 is 1256.636</pre>
+<ul>
+<li><b>Variable:</b> اسم يشير لقيمة مخزنة في الذاكرة. اختر اسم له معنى مثل <code>radius</code> مو <code>x</code>.</li>
+<li><code>print(item1, item2, ...)</code> تطبع أي عدد من العناصر وتحط بينها مسافة تلقائيًا.</li>
+<li><b>Tracing:</b> تمشي على الكود سطر سطر وتكتب قيمة كل متغير. أهم مهارة لأسئلة "وش الناتج؟".</li>
+</ul>
+
+<h3>أنواع البيانات</h3>
+<div class="t"><table>
+<tr><th>النوع</th><th>مثال</th><th>ملاحظة</th></tr>
+<tr><td>Integer <code>int</code></td><td><code>25</code></td><td>عدد صحيح، يخزن بدقة كاملة</td></tr>
+<tr><td>Float <code>float</code></td><td><code>25.8</code> و <code>5.0</code></td><td>أي رقم فيه نقطة، حتى لو الكسر صفر</td></tr>
+<tr><td>String <code>str</code></td><td><code>"Ahmad"</code> أو <code>'Python'</code></td><td>نص بين علامتين متطابقتين</td></tr>
+<tr><td>Boolean <code>bool</code></td><td><code>True</code> / <code>False</code></td><td>الحرف الأول كبير</td></tr>
+</table></div>
+<p>في Python ما تعلن عن النوع مثل Java. هو يعرفه من القيمة. و <b>Literal</b> هي قيمة ثابتة مكتوبة مباشرة في الكود مثل <code>5</code>.</p>
+
+<h3>الإدخال: <bdi>input</bdi> و <bdi>eval</bdi></h3>
+<div class="w"><b>أهم نقطة في الشابتر:</b> <code>input()</code> ترجع <b>نص (string) دائمًا</b>، حتى لو المستخدم كتب رقم.</div>
+<div class="t"><table>
+<tr><th>العملية</th><th>الناتج</th></tr>
+<tr><td><code>'20' + '30'</code></td><td><code>'2030'</code> (لصق نصوص)</td></tr>
+<tr><td><code>20 + 30</code></td><td><code>50</code></td></tr>
+<tr><td><code>'20' + 30</code></td><td>TypeError</td></tr>
+</table></div>
+<p><code>eval()</code> تحسب النص وترجع قيمته: <code>eval("345")</code> ترجع 345، و <code>eval("3 + 4")</code> ترجع 7.</p>
+<pre>radius = eval(input("Enter a value for radius: "))</pre>
+<p>تنقرأ من الداخل للخارج: <code>input</code> تاخذ النص، <code>eval</code> تحوله رقم، ثم ينحفظ في <code>radius</code>. ولو كتب المستخدم <code>5a</code> يصير runtime error.</p>
+<p><b>IPO:</b> أغلب البرامج ثلاث خطوات: Input ثم Process ثم Output.</p>
+
+<h3>تكملة السطر</h3>
+<pre>sum = 1 + 2 + 3 + 4 + \
+      5 + 6              # صح باستخدام \
+
+print("The average of", number1,
+      "is", average)     # صح بدون \ لأن القوس ما انقفل</pre>
+<p>بدون <code>\</code> وبدون قوس مفتوح يطلع syntax error.</p>
+
+<h3>المعرّفات (Identifiers)</h3>
+<p>هي أسماء المتغيرات والدوال. القواعد:</p>
+<ol><li>حروف وأرقام و <code>_</code> فقط.</li><li>تبدأ بحرف أو <code>_</code>، و<b>ما تبدأ برقم</b>.</li><li>ما تكون keyword.</li><li>أي طول مسموح.</li></ol>
+<div class="t"><table>
+<tr><th>صحيحة</th><th>خاطئة</th></tr>
+<tr><td><code>area</code> <code>_2</code> <code>ComputeArea</code> <code>If</code> <code>IN</code> <code>iF</code></td><td><code>2A</code> <code>d+4</code> <code>a*</code> <code>test#</code> <code>@hmad</code> <code>$4</code> <code>if</code> <code>in</code></td></tr>
+</table></div>
+<div class="k"><b>فخ:</b> <code>If</code> مسموحة لأن الـ keyword هي <code>if</code> بحرف صغير. لكن <code>True</code> و <code>False</code> و <code>None</code> كلمات محجوزة بالحرف الكبير.</div>
+<p>من الـ keywords: <code>and or not if elif else for while def return import class in is break continue pass try except with lambda</code></p>
+
+<h3>الإسناد (Assignment) والتعابير</h3>
+<p>علامة <code>=</code> معناها "احسب اليمين وخزنه في اليسار"، <b>مو</b> مساواة رياضية.</p>
+<pre>x = 1
+x = x + 1      # يحسب 1 + 1 ثم يخزن 2 في x
+i = j = k = 1  # من اليمين: k أول، ثم j، ثم i</pre>
+<ul>
+<li><b>Expression:</b> قيم ومتغيرات وعمليات تعطي قيمة وحدة.</li>
+<li><b>Scope:</b> الجزء من البرنامج اللي تقدر تستخدم فيه المتغير.</li>
+<li>لازم تعطي المتغير قيمة قبل استخدامه، وإلا <b>NameError</b>. و <code>interestRate</code> غير <code>interestrate</code>.</li>
+</ul>
+
+<h3>الإسناد المتزامن (Simultaneous Assignment)</h3>
+<pre>x, y, name = 15, 20.5, "Ahmad"
+
+# تبديل قيمتين، الطريقة الطويلة:
+temp = x
+x = y
+y = temp
+
+# الطريقة المختصرة:
+x, y = y, x
+
+# أكثر من إدخال في سطر، والمستخدم يفصل بفواصل:
+n1, n2, n3 = eval(input("Enter three numbers separated by commas: "))</pre>
+<p>ليش نحتاج <code>temp</code>؟ لأنك لو كتبت <code>x = y</code> مباشرة، قيمة <code>x</code> القديمة تضيع.</p>
+
+<h3>الثوابت والتسمية</h3>
+<p><b>Named constant</b> قيمة ما تتغير، مثل <code>PI = 3.14159</code>. ما فيه صيغة خاصة لها في Python، بس نكتبها بحروف كبيرة. فوائدها ثلاث: ما تكرر القيمة، وتعدلها من مكان واحد، والكود يصير أوضح.</p>
+<div class="t"><table>
+<tr><th>النوع</th><th>الأسلوب</th><th>مثال</th></tr>
+<tr><td>متغيرات ودوال</td><td>camelCase أو underscore</td><td><code>interestRate</code> أو <code>interest_rate</code></td></tr>
+<tr><td>ثوابت</td><td>حروف كبيرة مع _</td><td><code>MAX_VALUE</code></td></tr>
+</table></div>
+
+<h3>العمليات الحسابية</h3>
+<div class="t"><table>
+<tr><th>العملية</th><th>المعنى</th><th>مثال</th></tr>
+<tr><td><code>+ - *</code></td><td>جمع، طرح، ضرب</td><td><code>300 * 30</code> = 9000</td></tr>
+<tr><td><code>/</code></td><td>قسمة عادية، الناتج <b>دائمًا float</b></td><td><code>4 / 2</code> = 2.0</td></tr>
+<tr><td><code>//</code></td><td>قسمة صحيحة بدون كسر</td><td><code>5 // 2</code> = 2 ، <code>2 // 4</code> = 0</td></tr>
+<tr><td><code>%</code></td><td>باقي القسمة</td><td><code>20 % 3</code> = 2 ، <code>3 % 7</code> = 3</td></tr>
+<tr><td><code>**</code></td><td>الأس</td><td><code>4 ** 0.5</code> = 2.0 (الجذر)</td></tr>
+</table></div>
+<p><b>Unary</b> لها طرف واحد مثل <code>-5</code>، و <b>binary</b> لها طرفين مثل <code>4 - 5</code>. وعشان كذا <code>-20--30</code> يساوي 10.</p>
+<p><b>استخدامات % المهمة:</b></p>
+<ul>
+<li>زوجي أو فردي: <code>n % 2</code> يعطي 0 للزوجي و 1 للفردي.</li>
+<li>هل يقبل القسمة على 5: <code>n % 5 == 0</code>.</li>
+<li>أيام الأسبوع: اليوم الجمعة (رقم 6 والأحد 1)، بعد 10 أيام: <code>(6 + 10) % 7</code> = 2 يعني الاثنين.</li>
+</ul>
+<p>تحويل الثواني: <code>//</code> تعطيك الدقايق الكاملة و <code>%</code> تعطيك الباقي.</p>
+<pre>seconds = eval(input("Enter an integer for seconds: "))
+minutes = seconds // 60            # 500 // 60 = 8
+remainingSeconds = seconds % 60    # 500 % 60  = 20
+print(seconds, "seconds is", minutes,
+      "minutes and", remainingSeconds, "seconds")</pre>
+
+<h3>دقة الأرقام</h3>
+<ul>
+<li>الـ float <b>تقريبي</b>: <code>1.0 - 0.9</code> يعطي <code>0.09999999999999998</code>. والـ int دقيق.</li>
+<li><b>Overflow:</b> رقم أكبر من اللي ينخزن: <code>245.0 ** 1000</code> يعطي OverflowError.</li>
+<li><b>Underflow:</b> رقم قريب جدًا من الصفر، و Python يخليه صفر.</li>
+<li><b>Scientific notation:</b> <code>1.23456e2</code> = 123.456 و <code>1.23456e-2</code> = 0.0123456. والناتج float دائمًا: <code>20e2</code> = 2000.0.</li>
+</ul>
+
+<h3>أولوية العمليات</h3>
+<ol><li>الأقواس، والداخلي أول</li><li><code>**</code></li><li><code>* / // %</code> من اليسار لليمين</li><li><code>+ -</code> من اليسار لليمين</li></ol>
+<pre>3 + 4 * 4 + 5 * (4 + 3) - 1
+3 + 4 * 4 + 5 * 7 - 1
+3 + 16 + 35 - 1
+53</pre>
+<p>عند تحويل كسر رياضي لكود: حط البسط كله بين قوسين، والمقام كله بين قوسين، واكتب <code>*</code> صراحة. مثلًا <bdi>m r²</bdi> تصير <code>m * (r ** 2)</code>.</p>
+
+<h3>الإسناد المركّب (Augmented Assignment)</h3>
+<p><code>i += 8</code> نفس <code>i = i + 8</code>. ومثلها <code>-= *= /= //= %= **=</code>. وبدون مسافة بين الرمزين.</p>
+<div class="w"><b>انتبه:</b> الطرف الأيمن ينحسب كامل أول. <code>x /= 4 + 5.5 * 1.5</code> تعني <code>x = x / (4 + 5.5 * 1.5)</code>.</div>
+
+<h3>تحويل الأنواع والتقريب</h3>
+<div class="t"><table>
+<tr><th>الدالة</th><th>وش تسوي</th><th>مثال</th></tr>
+<tr><td><code>int(x)</code></td><td><b>تقص</b> الكسر بدون تقريب</td><td><code>int(5.6)</code> = 5</td></tr>
+<tr><td><code>round(x)</code></td><td>تقرب لأقرب عدد صحيح</td><td><code>round(5.6)</code> = 6</td></tr>
+<tr><td><code>str(x)</code></td><td>تحول لنص</td><td><code>str(5.6)</code> = '5.6'</td></tr>
+</table></div>
+<div class="w"><b>قاعدة round:</b> إذا الكسر بالضبط <bdi>0.5</bdi> يروح <b>للعدد الزوجي</b>. يعني <code>round(5.5)</code> = 6 و <code>round(6.5)</code> = 6 و <code>round(-3.5)</code> = <bdi>-4</bdi> و <code>round(-2.5)</code> = <bdi>-2</bdi>.</div>
+<ul>
+<li>int مع float: الناتج float. مثلًا <code>3 * 4.5</code> تصير <code>3.0 * 4.5</code>.</li>
+<li>هذي الدوال <b>ما تغير المتغير نفسه</b>. إذا تبيه يتغير اكتب <code>value = int(value)</code>.</li>
+</ul>
+<div class="t"><table>
+<tr><th>المدخل</th><th><bdi>int</bdi></th><th><bdi>eval</bdi></th></tr>
+<tr><td><code>"34"</code></td><td>34</td><td>34</td></tr>
+<tr><td><code>"3.4"</code></td><td>خطأ</td><td>3.4</td></tr>
+<tr><td><code>"3 + 4"</code></td><td>خطأ</td><td>7</td></tr>
+<tr><td><code>"003"</code></td><td>3</td><td>خطأ</td></tr>
+</table></div>
+
+<h3>مثال شامل: المسافة بين نقطتين</h3>
+<pre>x1, y1 = eval(input("Enter x1 and y1 for Point 1: "))
+x2, y2 = eval(input("Enter x2 and y2 for Point 2: "))
+distance = ((x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2)) ** 0.5
+print("The distance between the two points is", distance)</pre>
+<p>الفكرة: الجذر التربيعي هو الأس 0.5. للنقطتين (1.5, <bdi>-3.4</bdi>) و (4, 5) الناتج 8.764131445842194.</p>
+
+<!-- ================= CH3 ================= -->
+<h2 id="c3">شابتر 3: الدوال الرياضية والنصوص والتنسيق</h2>
+
+<h3>الدوال المدمجة (Built-in)</h3>
+<p><b>Function</b> مجموعة تعليمات تسوي مهمة محددة. الـ built-in جاهزة بدون import.</p>
+<div class="t"><table>
+<tr><th>الدالة</th><th>المعنى</th><th>مثال</th></tr>
+<tr><td><code>abs(x)</code></td><td>القيمة المطلقة</td><td><code>abs(-3.5)</code> = 3.5</td></tr>
+<tr><td><code>max(...)</code></td><td>الأكبر</td><td><code>max(2, 3, 4, 6)</code> = 6</td></tr>
+<tr><td><code>min(...)</code></td><td>الأصغر</td><td><code>min(2, 3, 4)</code> = 2</td></tr>
+<tr><td><code>pow(a, b)</code></td><td>نفس <code>a ** b</code></td><td><code>pow(2, 3)</code> = 8</td></tr>
+<tr><td><code>round(x, n)</code></td><td>تقريب إلى n خانات</td><td><code>round(5.466, 2)</code> = 5.47</td></tr>
+</table></div>
+
+<h3>مكتبة <bdi>math</bdi></h3>
+<p>لازم <code>import math</code> أول، ثم تكتب <code>math.</code> قبل اسم الدالة.</p>
+<div class="t"><table>
+<tr><th>الدالة</th><th>المعنى</th><th>مثال</th></tr>
+<tr><td><code>math.pi</code> ، <code>math.e</code></td><td>ثوابت، <b>بدون أقواس</b></td><td>3.14159... ، 2.71828...</td></tr>
+<tr><td><code>math.fabs(x)</code></td><td>القيمة المطلقة كـ float</td><td><code>fabs(-2)</code> = 2.0</td></tr>
+<tr><td><code>math.ceil(x)</code></td><td>تقريب لفوق</td><td><code>ceil(2.1)</code> = 3 ، <code>ceil(-2.1)</code> = <bdi>-2</bdi></td></tr>
+<tr><td><code>math.floor(x)</code></td><td>تقريب لتحت</td><td><code>floor(2.1)</code> = 2 ، <code>floor(-2.1)</code> = <bdi>-3</bdi></td></tr>
+<tr><td><code>math.sqrt(x)</code></td><td>الجذر التربيعي</td><td><code>sqrt(4.0)</code> = 2.0</td></tr>
+<tr><td><code>math.exp(x)</code></td><td>e أس x</td><td><code>exp(1)</code> = 2.71828</td></tr>
+<tr><td><code>math.log(x)</code></td><td>اللوغاريتم الطبيعي</td><td><code>log(math.e)</code> = 1.0</td></tr>
+<tr><td><code>math.log(x, base)</code></td><td>لوغاريتم بأساس محدد</td><td><code>log(100, 10)</code> = 2.0</td></tr>
+<tr><td><code>sin cos tan</code></td><td>تاخذ الزاوية بالـ <b>radians</b></td><td><code>sin(math.pi / 2)</code> = 1.0</td></tr>
+<tr><td><code>asin acos</code></td><td>العكسية، ترجع radians</td><td><code>asin(1.0)</code> = 1.57</td></tr>
+<tr><td><code>math.degrees(x)</code></td><td>من radians إلى درجات</td><td><code>degrees(1.57)</code> ≈ 90</td></tr>
+<tr><td><code>math.radians(x)</code></td><td>من درجات إلى radians</td><td><code>radians(90)</code> ≈ 1.57</td></tr>
+</table></div>
+<div class="k"><b>مع السالب:</b> تخيل خط الأعداد. ceil تروح يمين (الأكبر) و floor تروح يسار (الأصغر). فـ <code>ceil(-2.5)</code> = <bdi>-2</bdi> و <code>floor(-2.5)</code> = <bdi>-3</bdi>.</div>
+<p>و <code>math.cos(math.pi / 2)</code> يطلع <code>6.12e-17</code> بدل صفر، لأن الـ float تقريبي. اعتبره صفر.</p>
+
+<h3>النصوص (Strings)</h3>
+<ul>
+<li>سلسلة حروف بين <code>'...'</code> أو <code>"..."</code>، ولازم العلامتين متطابقتين.</li>
+<li>ما فيه نوع خاص للحرف الواحد في Python: الحرف هو string طوله 1.</li>
+<li><code>'4'</code> نص، و <code>4</code> رقم.</li>
+<li>عرف الكتاب: <code>"</code> للنص الطويل و <code>'</code> للحرف الواحد أو النص الفاضي. أسلوب مو إجبار.</li>
+</ul>
+
+<h3>Escape Sequences</h3>
+<p>هذا السطر غلط، لأن Python يحسب ثاني علامة <code>"</code> نهاية النص:</p>
+<pre>print("He said, "John's program is easy to read"")     # خطأ
+print("He said, \"John's program is easy to read\"")   # صح</pre>
+<div class="t"><table>
+<tr><th>الرمز</th><th>المعنى</th><th>مثال</th><th>الناتج</th></tr>
+<tr><td><code>\n</code></td><td>سطر جديد</td><td><code>"ABC\nDEF"</code></td><td>ABC ثم DEF في سطر جديد</td></tr>
+<tr><td><code>\t</code></td><td>Tab</td><td><code>"ABC\tDEF"</code></td><td>ABC ثم فراغ ثم DEF</td></tr>
+<tr><td><code>\b</code></td><td>يرجع خانة للخلف</td><td><code>"ABC\bDEF"</code></td><td><code>ABDEF</code></td></tr>
+<tr><td><code>\r</code></td><td>يرجع لأول السطر ويكتب فوقه</td><td><code>"ABC\rDEF"</code></td><td><code>DEF</code></td></tr>
+<tr><td><code>\f</code></td><td>صفحة جديدة للطابعة</td><td></td><td>نادر</td></tr>
+<tr><td><code>\\</code></td><td>يطبع \</td><td><code>"ABC\\DEF"</code></td><td><code>ABC\DEF</code></td></tr>
+<tr><td><code>\"</code> و <code>\'</code></td><td>يطبع علامة التنصيص</td><td><code>"He said \"OK\""</code></td><td><code>He said "OK"</code></td></tr>
+</table></div>
+<p>كل واحد منها يعتبر <b>حرف واحد</b> مع أنه مكتوب برمزين.</p>
+
+<h3>الطباعة بدون سطر جديد: <bdi>end</bdi></h3>
+<p><code>print</code> تنزل سطر تلقائيًا. تقدر تغير النهاية بـ <code>end</code>:</p>
+<pre>print("AAA", end = ' ')
+print("BBB", end = '')
+print("CCC", end = '***')
+print("DDD", end = '***')</pre>
+<pre class="out">AAA BBBCCC***DDD***</pre>
+
+<h3>دمج النصوص</h3>
+<pre>message = "Welcome " + "to " + "Python"    # 'Welcome to Python'
+message += " and Python is fun"            # يضيف على النهاية
+s = "Chapter " + str(3)                    # لازم str مع الرقم</pre>
+<div class="k"><b>الفرق في print:</b> مع الفاصلة <code>,</code> يحط مسافة ويقبل أي نوع. مع <code>+</code> ما يحط مسافة ولازم الكل نصوص.</div>
+<p>لقراءة نص من المستخدم استخدم <code>input()</code> بدون <code>eval</code>.</p>
+
+<h3>دالة <bdi>format</bdi></h3>
+<p>المشكلة: <code>round(16.404674, 2)</code> تطلع <code>16.4</code>، وللفلوس نبي <code>16.40</code>. الحل:</p>
+<pre>format(item, format-specifier)
+print("x is", format(16.404674, ".2f"))    # x is 16.40</pre>
+<p>ترجع <b>نص</b> مو رقم. وتفصيل <code>"10.2f"</code>: الـ 10 هي العرض الكلي (width) وتشمل النقطة، والـ 2 عدد الخانات بعد الفاصلة (precision)، والـ f نوع التحويل (conversion code).</p>
+<p>النقاط (·) تحت تمثل مسافات فاضية:</p>
+<div class="t"><table>
+<tr><th>الكود</th><th>الناتج</th><th>ليش</th></tr>
+<tr><td><code>format(57.467657, "10.2f")</code></td><td><code>·····57.47</code></td><td>5 خانات + 5 فراغات = 10</td></tr>
+<tr><td><code>format(57, "10.2f")</code></td><td><code>·····57.00</code></td><td>يكمل بأصفار</td></tr>
+<tr><td><code>format(123456782.923, "10.2f")</code></td><td><code>123456782.92</code></td><td>أطول من 10 فيتوسع تلقائيًا</td></tr>
+<tr><td><code>format(57.467657, ".2f")</code></td><td><code>57.47</code></td><td>بدون عرض، على قد الرقم</td></tr>
+<tr><td><code>format(57.467657, "&lt;10.2f")</code></td><td><code>57.47·····</code></td><td>محاذاة يسار</td></tr>
+<tr><td><code>format(0.53457, "10.2%")</code></td><td><code>····53.46%</code></td><td>يضرب في 100، و % محسوبة من العرض</td></tr>
+<tr><td><code>format(7.4, "10.2%")</code></td><td><code>···740.00%</code></td><td></td></tr>
+<tr><td><code>format(59832, "10d")</code></td><td><code>·····59832</code></td><td>d للأعداد الصحيحة</td></tr>
+<tr><td><code>format("Welcome to Python", "20s")</code></td><td><code>Welcome to Python···</code></td><td>s للنصوص</td></tr>
+<tr><td><code>format("Welcome to Python", "&gt;20s")</code></td><td><code>···Welcome to Python</code></td><td>محاذاة يمين</td></tr>
+</table></div>
+<div class="w"><b>احفظ:</b> الأرقام محاذاتها الافتراضية <b>يمين</b>، والنصوص <b>يسار</b>. الرمز <code>&lt;</code> يعني يسار و <code>&gt;</code> يعني يمين.</div>
+<p>غريبة: <code>round(2.675, 2)</code> تعطي 2.67 مو 2.68. مو خطأ في Python، بس 2.675 ما ينخزن بدقة كـ float.</p>
+
+<!-- ================= CH4 ================= -->
+<h2 id="c4">شابتر 4: الشروط واتخاذ القرار</h2>
+<p>ليش نحتاجها؟ برنامج مساحة الدائرة يقبل نصف قطر سالب ويطبع ناتج بلا معنى. نبيه يفحص أول، وهذا دور <b>selection statements</b>.</p>
+
+<h3>القيم المنطقية وعمليات المقارنة</h3>
+<p>أي مقارنة تعطي <code>True</code> أو <code>False</code>، واسمها <b>Boolean expression</b>. لو <code>radius = 5</code>:</p>
+<div class="t"><table>
+<tr><th>العملية</th><th>المعنى</th><th>مثال</th><th>الناتج</th></tr>
+<tr><td><code>&lt;</code></td><td>أصغر</td><td><code>radius &lt; 0</code></td><td>False</td></tr>
+<tr><td><code>&lt;=</code></td><td>أصغر أو يساوي</td><td><code>radius &lt;= 0</code></td><td>False</td></tr>
+<tr><td><code>&gt;</code></td><td>أكبر</td><td><code>radius &gt; 0</code></td><td>True</td></tr>
+<tr><td><code>&gt;=</code></td><td>أكبر أو يساوي</td><td><code>radius &gt;= 0</code></td><td>True</td></tr>
+<tr><td><code>==</code></td><td>يساوي</td><td><code>radius == 0</code></td><td>False</td></tr>
+<tr><td><code>!=</code></td><td>لا يساوي</td><td><code>radius != 0</code></td><td>True</td></tr>
+</table></div>
+<div class="w"><b>أشهر غلطة:</b> <code>=</code> للتخزين و <code>==</code> للمقارنة. و <code>50.0 == 50</code> تعطي True.</div>
+<ul>
+<li><code>int(True)</code> = 1 و <code>int(False)</code> = 0.</li>
+<li><code>bool(0)</code> = False، وأي رقم ثاني True حتى السالب: <code>bool(-20)</code> = True.</li>
+</ul>
+
+<h3>الأرقام العشوائية</h3>
+<p>لازم <code>import random</code> أول.</p>
+<div class="t"><table>
+<tr><th>الدالة</th><th>المدى</th></tr>
+<tr><td><code>random.randint(a, b)</code></td><td>صحيح من a إلى b، <b>وتشمل b</b></td></tr>
+<tr><td><code>random.randrange(a, b)</code></td><td>صحيح من a إلى b - 1، <b>ما تشمل b</b></td></tr>
+<tr><td><code>random.random()</code></td><td>float من 0.0 إلى أقل من 1.0</td></tr>
+</table></div>
+<ul>
+<li>رقم من خانة: <code>randint(0, 9)</code>. خانتين: <code>randint(10, 99)</code>. ثلاث: <code>randint(100, 999)</code>.</li>
+<li>float بين a و b: <code>a + (random.random() * (b - a))</code>.</li>
+<li>float إلى n خانات قبل الفاصلة و d بعدها: <code>round(random.random() * 10 ** n, d)</code>.</li>
+</ul>
+<p>برنامج اختبار الجمع. لاحظ أن آخر سطر يطبع نتيجة المقارنة مباشرة:</p>
+<pre>import random
+number1 = random.randint(0, 9)
+number2 = random.randint(0, 9)
+answer = eval(input("What is " + str(number1) + " + "
+                    + str(number2) + "? "))
+print(number1, "+", number2, "=", answer,
+      "is", number1 + number2 == answer)</pre>
+<pre class="out">What is 4 + 8? 9
+4 + 8 = 9 is False</pre>
+
+<h3>النوع 1: One-way if</h3>
+<p>ينفذ إذا الشرط صحيح، وإلا ما يسوي شي.</p>
+<pre>number = eval(input("Enter an integer: "))
+if number % 5 == 0:
+    print("HiFive")
+if number % 2 == 0:
+    print("HiEven")</pre>
+<p>جملتين if <b>منفصلتين</b>، فكل وحدة تنفحص لحالها. الرقم 30 يطبع الثنتين.</p>
+<p>القواعد:</p>
+<ul>
+<li>لازم <code>:</code> آخر سطر if.</li>
+<li>الأسطر التابعة لازم بنفس عدد المسافات.</li>
+<li>جملة وحدة تقدر تكتبها بنفس السطر: <code>if i &gt; 0: print("Positive")</code></li>
+</ul>
+
+<h3>النوع 2: Two-way if-else</h3>
+<pre>if number % 2 == 0:
+    print(number, "is even.")
+else:
+    print(number, "is odd.")</pre>
+<p>واحد من الاثنين يتنفذ دائمًا، ومستحيل الثنين مع بعض.</p>
+<p>مثال اختبار الطرح. نبي الناتج ما يكون سالب، فنبدل الرقمين إذا الأول أصغر:</p>
+<pre>if number1 &lt; number2:
+    number1, number2 = number2, number1
+
+answer = eval(input("What is " + str(number1) + " - " + str(number2) + "? "))
+
+if number1 - number2 == answer:
+    print("You are correct!")
+else:
+    print("Your answer is wrong.\n", number1, "-",
+          number2, "is", number1 - number2)</pre>
+
+<h3>النوع 3: Nested if</h3>
+<p>if داخل if، وما فيه حد للعمق. المسافة البادئة هي اللي تحدد <code>else</code> تبع مين:</p>
+<pre># (a) else تابعة لـ y &gt; 2        # (b) else تابعة لـ x &gt; 2
+if x &gt; 2:                       if x &gt; 2:
+    if y &gt; 2:                       if y &gt; 2:
+        print("z is", x + y)            print("z is", x + y)
+    else:                       else:
+        print("x is", x)            print("x is", x)</pre>
+<div class="t"><table>
+<tr><th>القيم</th><th>(a)</th><th>(b)</th></tr>
+<tr><td>x = 2 , y = 3</td><td>ما يطبع شي</td><td><code>x is 2</code></td></tr>
+<tr><td>x = 3 , y = 2</td><td><code>x is 3</code></td><td>ما يطبع شي</td></tr>
+<tr><td>x = 3 , y = 3</td><td><code>z is 6</code></td><td><code>z is 6</code></td></tr>
+</table></div>
+
+<h3>النوع 4: Multi-way if-elif-else</h3>
+<p>أفضل من التداخل العميق إذا عندك خيارات كثيرة:</p>
+<pre>if score &gt;= 90.0:
+    grade = 'A'
+elif score &gt;= 80.0:
+    grade = 'B'
+elif score &gt;= 70.0:
+    grade = 'C'
+elif score &gt;= 60.0:
+    grade = 'D'
+else:
+    grade = 'F'</pre>
+<p>يفحص من فوق لتحت، وأول شرط صحيح ينفذه <b>ويطلع</b>. لو score = 70: الأول خطأ، الثاني خطأ، الثالث صح، فالدرجة C وما يكمل.</p>
+<div class="w"><b>الترتيب مهم:</b> لو بدأت بـ <code>score &gt;= 60</code>، أي أحد فوق 60 ياخذ D حتى لو جاب 95. هذا logic error. مع <code>&gt;=</code> ابدأ من الأكبر.</div>
+<div class="k"><b>if + if مقابل if + elif:</b> للرقم 30، جملتين if (زوجي؟ مضاعف 5؟) تطبع السطرين. ومع elif تطبع الأول بس.</div>
+<p>أمثلة السلايدات على هذا الشكل: يوم الأسبوع بـ <code>totalDays % 7</code> (0 الأحد، 1 الاثنين، ... 6 السبت)، وحساب BMI:</p>
+<pre>KILOGRAMS_PER_POUND = 0.45359237
+METERS_PER_INCH = 0.0254
+
+weightInKilograms = weight * KILOGRAMS_PER_POUND
+heightInMeters = height * METERS_PER_INCH
+bmi = weightInKilograms / (heightInMeters * heightInMeters)
+print("BMI is", format(bmi, ".2f"))
+
+if bmi &lt; 18.5:
+    print("Underweight")
+elif bmi &lt; 25:
+    print("Normal")
+elif bmi &lt; 30:
+    print("Overweight")
+else:
+    print("Obese")</pre>
+<p>وزن 146 وطول 70 يعطي <code>BMI is 20.95</code> و Normal. ولاحظ أنك ما تحتاج تكتب <code>bmi &gt;= 18.5 and bmi &lt; 25</code>، لأن وصولك لـ elif معناه أن الشرط اللي قبله خطأ.</p>
+
+<h3>أخطاء شائعة</h3>
+<p><b>أ) المسافة البادئة:</b></p>
+<pre>radius = -20
+if radius &gt;= 0:
+    area = radius * radius * math.pi
+print("The area is", area)    # NameError: السطر برا الـ if و area ما انحسبت</pre>
+<p><b>ب) كود طويل بلا داعي:</b> الشرط أصلًا قيمته True أو False.</p>
+<pre>even = number % 2 == 0     # بدل if/else من أربع أسطر</pre>
+<p><b>ج) تكرار الكود:</b> المكرر داخل if و else طلعه برا.</p>
+<pre>if total &gt;= 100:
+    discount = 10 / 100
+else:
+    discount = 5 / 100
+total = total - (discount * total)    # مرة وحدة بدل مرتين
+print("Final Total: ", total)</pre>
+
+<h3>العمليات المنطقية: <bdi>and</bdi> و <bdi>or</bdi> و <bdi>not</bdi></h3>
+<div class="t"><table>
+<tr><th>A</th><th>B</th><th>A and B</th><th>A or B</th><th>not A</th></tr>
+<tr><td>True</td><td>True</td><td>True</td><td>True</td><td>False</td></tr>
+<tr><td>True</td><td>False</td><td>False</td><td>True</td><td>False</td></tr>
+<tr><td>False</td><td>True</td><td>False</td><td>True</td><td>True</td></tr>
+<tr><td>False</td><td>False</td><td>False</td><td>False</td><td>True</td></tr>
+</table></div>
+<ul>
+<li><b>and:</b> لازم الكل صح. <b>or:</b> يكفي واحد. <b>not:</b> تعكس.</li>
+<li>الأولوية: <code>not</code> ثم <code>and</code> ثم <code>or</code>.</li>
+</ul>
+<p>مثال حل خطوة خطوة:</p>
+<pre>not True and False or True
+(not True) and False or True     # not أول
+False and False or True          # and ثانيًا
+False or True                    # or أخيرًا
+True</pre>
+<p><b>واحد منهم بس (مو الاثنين):</b></p>
+<pre>(n % 2 == 0 or n % 3 == 0) and not (n % 2 == 0 and n % 3 == 0)</pre>
+<p>الرقم 15 يحققها، لأنه يقبل على 3 بس. والرقم 18 ما يحققها، لأنه يقبل على الاثنين.</p>
+<p><b>De Morgan's law:</b> لما تدخل not على القوس، كل شرط ينعكس و and تصير or والعكس.</p>
+<pre>not (A and B)   ==   not A or not B
+not (A or B)    ==   not A and not B
+
+not (number == 2 or number == 3)   -&gt;   number != 2 and number != 3</pre>
+<p><b>التوقف المبكر:</b> مع <code>p1 and p2</code> إذا p1 خطأ ما يفحص p2. ومع <code>p1 or p2</code> إذا p1 صح ما يفحص p2.</p>
+<p><b>اختصار المقارنة:</b> <code>num &gt;= 1 and num &lt;= 100</code> تنكتب <code>1 &lt;= num &lt;= 100</code>.</p>
+
+<h3>السنة الكبيسة (Leap Year)</h3>
+<p>كبيسة إذا قبلت القسمة على 4 وما قبلت على 100، <b>أو</b> قبلت على 400.</p>
+<pre>isLeapYear = (year % 4 == 0 and year % 100 != 0) or (year % 400 == 0)</pre>
+<p>2008 صح (على 4 ومو على 100). 1900 خطأ (على 100 ومو على 400). 2002 خطأ. و 2000 صح (على 400).</p>
+
+<h3>Conditional Expressions</h3>
+<p>if-else في سطر واحد:</p>
+<pre>expression1 if boolean-expression else expression2
+
+y = 1 if x &gt; 0 else -1
+max = number1 if number1 &gt; number2 else number2
+print(number, "is even" if number % 2 == 0 else "is odd")</pre>
+<p>اقراها: "أعطني الأول <b>إذا</b> الشرط صح، <b>وإلا</b> أعطني الثاني".</p>
+
+<h3>جدول الأولوية الكامل</h3>
+<div class="t"><table>
+<tr><th>الترتيب</th><th>العمليات</th></tr>
+<tr><td>0</td><td>الأقواس <code>( )</code></td></tr>
+<tr><td>1</td><td><code>**</code></td></tr>
+<tr><td>2</td><td><code>+ -</code> الأحادية (unary)</td></tr>
+<tr><td>3</td><td><code>* / // %</code></td></tr>
+<tr><td>4</td><td><code>+ -</code> الجمع والطرح</td></tr>
+<tr><td>5</td><td><code>&lt; &lt;= &gt; &gt;=</code></td></tr>
+<tr><td>6</td><td><code>== !=</code></td></tr>
+<tr><td>7</td><td><code>not</code></td></tr>
+<tr><td>8</td><td><code>and</code></td></tr>
+<tr><td>9</td><td><code>or</code></td></tr>
+<tr><td>10</td><td><code>= += -= ...</code></td></tr>
+</table></div>
+<p>يعني: حساب، ثم مقارنة، ثم منطق، ثم تخزين. مثال: <code>3 + 4 * 4 &gt; 5 * (4 + 3) - 1</code> تصير <code>19 &gt; 34</code> فالناتج False.</p>
+<p><b>Associativity:</b> إذا تساوت الأولوية نمشي من اليسار لليمين، والإسناد من اليمين لليسار.</p>
+
+<h3>Debugging</h3>
+<p>الـ <b>bugs</b> هي الأخطاء المنطقية. ثلاث طرق:</p>
+<ol><li><b>Hand-trace:</b> تتبع الكود يدويًا.</li><li><b>print statements:</b> تطبع قيم المتغيرات في أماكن مختلفة.</li><li><b>Debugger:</b> الأفضل للبرامج الكبيرة، وموجود في PyCharm و IDLE.</li></ol>
+<p>الـ debugger يخليك: تنفذ جملة جملة، تحط <b>breakpoints</b>، تدخل دالة أو تتجاوزها، تشوف المتغيرات وتعدلها، وتعرض الـ call stack.</p>
+
+<!-- ================= FIX ================= -->
+<h2 id="fix">أخطاء موجودة في السلايدات انتبه لها</h2>
+<p>لقيتها وأنا أراجع. إذا جاك شي منها في الاختبار، اسأل الدكتور وش المعتمد.</p>
+<ul>
+<li><b>شابتر 4، سلايد 146:</b> المثال <code>a = b += c = 5</code> للشرح بس. لو كتبته في Python يعطيك SyntaxError. المثال اللي يشتغل: <code>a = b = c = 5</code>.</li>
+<li><b>شابتر 4، سلايد 54:</b> مثال التبديل مكتوب بالعكس. المفروض يكون 2 و 6 ويصير 6 و 2، والكود نفسه صحيح.</li>
+<li><b>شابتر 4، سلايد 72:</b> الكود ليوم الأسبوع لكن الناتج المعروض (rabbit و ox) من برنامج الأبراج الصينية القديم. وعنوان السلايدات "Chinese Zodiac" باقي بالغلط.</li>
+<li><b>شابتر 4، سلايد 145:</b> الجدول يحط <code>&lt; &gt;</code> قبل <code>== !=</code>. فعليًا في Python لهم نفس الأولوية، بس للاختبار امش على جدول السلايد.</li>
+<li><b>شابتر 2، سلايد 85:</b> يقول <code>//</code> تقص الكسر. هذا صحيح للموجب، لكن مع السالب تنزل لتحت: <code>-7 // 2</code> = <bdi>-4</bdi>.</li>
+<li><b>شابتر 3، سلايد 44:</b> وصف <code>"10.2%"</code> مكتوب "in decimal"، والمقصود نسبة مئوية.</li>
+<li><b>شابتر 1، سلايد 159:</b> مكتوب 1.66، والتقريب الأدق 1.67.</li>
+</ul>
+
+<!-- ================= QUIZ ================= -->
+<h2 id="quiz">اختبر نفسك</h2>
+<p>جاوب بنفسك أول، ثم اضغط على السؤال.</p>
+<details><summary>1. نسيت تقفل علامة التنصيص. وش نوع الخطأ؟</summary><div>Syntax Error.</div></details>
+<details><summary>2. البرنامج يقرأ ملف غير موجود. وش نوع الخطأ؟</summary><div>Runtime Error.</div></details>
+<details><summary>3. أي شكل في الـ flowchart يمثل الإدخال؟</summary><div>Parallelogram، ونفسه للإخراج.</div></details>
+<details><summary>4. وش ناتج <code>45 + 43 % 5 * (23 * 3 % 2)</code> ؟</summary><div>القوس: 69 % 2 = 1. ثم 43 % 5 = 3، ثم 3 * 1 = 3، ثم 45 + 3 = <b>48</b>.</div></details>
+<details><summary>5. وش الفرق بين <code>40 / 5</code> و <code>40 // 5</code> ؟</summary><div>الأولى 8.0 (float) والثانية 8 (int).</div></details>
+<details><summary>6. وش ناتج <code>round(6.5)</code> و <code>round(5.5)</code> ؟</summary><div>الاثنين 6، لأن <bdi>0.5</bdi> تروح للعدد الزوجي.</div></details>
+<details><summary>7. أي وحدة تعطي خطأ: <code>int("04")</code> أو <code>eval("04")</code> أو <code>int("4.5")</code> ؟</summary><div>الثانية والثالثة خطأ. الأولى ترجع 4.</div></details>
+<details><summary>8. <code>s = '2' + '3'</code> ثم <code>print(s)</code> ، وش يطبع؟</summary><div>23، لأنها نصوص تنلصق.</div></details>
+<details><summary>9. وش ناتج <code>math.floor(-2.5)</code> و <code>math.ceil(-2.5)</code> ؟</summary><div><bdi>-3</bdi> و <bdi>-2</bdi>.</div></details>
+<details><summary>10. وش ناتج <code>format(57.467657, "9.3f")</code> ؟</summary><div>57.468 وقبلها 3 مسافات، لأن الرقم 6 خانات والعرض 9.</div></details>
+<details><summary>11. اطبع ثلاث أسطر Line 1 و Line 2 و Line 3 بجملة print وحدة.</summary><div><code>print("Line 1\nLine 2\nLine 3")</code></div></details>
+<details><summary>12. اكتب شرط: num بين 1 و 100 أو سالب.</summary><div><code>(1 &lt;= num &lt;= 100) or (num &lt; 0)</code></div></details>
+<details><summary>13. وش ناتج <code>True or True and False</code> ؟</summary><div>True. الـ and أول: True and False = False، ثم True or False = True.</div></details>
+<details><summary>14. x = 4 و y = 5. وش ناتج <code>x != y == 5</code> ؟</summary><div>True، لأنها تعني <code>x != y and y == 5</code>.</div></details>
+<details><summary>15. حوّل لسطر واحد: إذا ages &gt;= 16 السعر 20 وإلا 10.</summary><div><code>ticketPrice = 20 if ages &gt;= 16 else 10</code></div></details>
+<details><summary>16. اكتب if تزيد pay بنسبة 3% إذا score فوق 90، وإلا 1%.</summary><div><pre>if score &gt; 90:
+    pay = pay + (pay * (3 / 100))
+else:
+    pay = pay + (pay * (1 / 100))</pre></div></details>
+<details><summary>17. كيف تولد رقم عشوائي صحيح من 10 إلى 50 شاملة؟</summary><div><code>random.randint(10, 50)</code> أو <code>random.randrange(10, 51)</code></div></details>
+
+</main></body></html>
